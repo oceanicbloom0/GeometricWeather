@@ -70,18 +70,18 @@
     <item name="weather_wind_night_mini_xml" value="weather_wind_mini_xml" />
 
     <item name="weather_fog_day" value="weather_fog" />
-    <item name="weather_fog_day_1" value="weather_fog" />
-    <item name="weather_fog_day_2" value="weather_fog" />
-    <item name="weather_fog_day_3" value="weather_fog" />
+    <item name="weather_fog_day_1" value="weather_fog_1" />
+    <item name="weather_fog_day_2" value="weather_fog_2" />
+    <item name="weather_fog_day_3" value="weather_fog_3" />
     <item name="weather_fog_day_mini_light" value="weather_fog_mini_light" />
     <item name="weather_fog_day_mini_grey" value="weather_fog_mini_grey" />
     <item name="weather_fog_day_mini_dark" value="weather_fog_mini_dark" />
     <item name="weather_fog_day_mini_xml" value="weather_fog_mini_xml" />
 
     <item name="weather_fog_night" value="weather_fog" />
-    <item name="weather_fog_night_1" value="weather_fog" />
-    <item name="weather_fog_night_2" value="weather_fog" />
-    <item name="weather_fog_night_3" value="weather_fog" />
+    <item name="weather_fog_night_1" value="weather_fog_1" />
+    <item name="weather_fog_night_2" value="weather_fog_2" />
+    <item name="weather_fog_night_3" value="weather_fog_3" />
     <item name="weather_fog_night_mini_light" value="weather_fog_mini_light" />
     <item name="weather_fog_night_mini_grey" value="weather_fog_mini_grey" />
     <item name="weather_fog_night_mini_dark" value="weather_fog_mini_dark" />
