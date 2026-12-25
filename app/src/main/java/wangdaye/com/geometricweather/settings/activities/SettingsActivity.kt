@@ -5,8 +5,6 @@ package wangdaye.com.geometricweather.settings.activities
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -15,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
@@ -88,7 +87,7 @@ class SettingsActivity : GeoActivity() {
                             }
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Info,
+                                painter = painterResource(R.drawable.ic_about),
                                 contentDescription = stringResource(R.string.action_about),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             )

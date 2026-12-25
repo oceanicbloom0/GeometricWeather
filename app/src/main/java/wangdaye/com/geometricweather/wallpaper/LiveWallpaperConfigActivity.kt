@@ -11,9 +11,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -25,6 +22,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.toSize
@@ -135,11 +133,9 @@ class LiveWallpaperConfigActivity : GeoActivity() {
         val expanded = remember { mutableStateOf(false) }
         val textFieldSize = remember { mutableStateOf(Size.Zero) }
 
-        val icon = if (expanded.value) {
-            Icons.Filled.ArrowDropUp
-        } else {
-            Icons.Filled.ArrowDropDown
-        }
+        val icon = painterResource(
+            if (expanded.value) R.drawable.ic_arrow_drop_up else R.drawable.ic_arrow_drop_down
+        )
         val label = stringResource(titleId)
 
         Column(
@@ -167,7 +163,7 @@ class LiveWallpaperConfigActivity : GeoActivity() {
                 },
                 trailingIcon = {
                     Icon(
-                        imageVector = icon,
+                        painter = icon,
                         contentDescription = null,
                         modifier = Modifier.clickable {
                             expanded.value = !expanded.value
