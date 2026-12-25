@@ -26,17 +26,15 @@ public abstract class ForegroundUpdateService extends UpdateService {
 
     @Override
     public void onCreate() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND,
-                    GeometricWeather.getNotificationChannelName(
-                            this, GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND),
-                    NotificationManager.IMPORTANCE_MIN
-            );
-            channel.setShowBadge(false);
-            channel.setLightColor(ContextCompat.getColor(this, R.color.colorPrimary));
-            NotificationManagerCompat.from(this).createNotificationChannel(channel);
-        }
+        NotificationChannel channel = new NotificationChannel(
+                GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND,
+                GeometricWeather.getNotificationChannelName(
+                        this, GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND),
+                NotificationManager.IMPORTANCE_MIN
+        );
+        channel.setShowBadge(false);
+        channel.setLightColor(ContextCompat.getColor(this, R.color.colorPrimary));
+        NotificationManagerCompat.from(this).createNotificationChannel(channel);
 
         mFinishedCount = 0;
         startForeground(
@@ -49,17 +47,15 @@ public abstract class ForegroundUpdateService extends UpdateService {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND,
-                    GeometricWeather.getNotificationChannelName(
-                            this, GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND),
-                    NotificationManager.IMPORTANCE_MIN
-            );
-            channel.setShowBadge(false);
-            channel.setLightColor(ContextCompat.getColor(this, R.color.colorPrimary));
-            NotificationManagerCompat.from(this).createNotificationChannel(channel);
-        }
+        NotificationChannel channel = new NotificationChannel(
+                GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND,
+                GeometricWeather.getNotificationChannelName(
+                        this, GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND),
+                NotificationManager.IMPORTANCE_MIN
+        );
+        channel.setShowBadge(false);
+        channel.setLightColor(ContextCompat.getColor(this, R.color.colorPrimary));
+        NotificationManagerCompat.from(this).createNotificationChannel(channel);
 
         startForeground(
                 getForegroundNotificationId(),

@@ -166,36 +166,20 @@ public class TimeObserverService extends Service {
     }
 
     private void startForeground() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND,
-                    GeometricWeather.getNotificationChannelName(
-                            this, GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND),
-                    NotificationManager.IMPORTANCE_MIN
-            );
-            channel.setShowBadge(false);
-            channel.setLightColor(ContextCompat.getColor(this, R.color.colorPrimary));
+        NotificationChannel channel = new NotificationChannel(
+                GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND,
+                GeometricWeather.getNotificationChannelName(
+                        this, GeometricWeather.NOTIFICATION_CHANNEL_ID_BACKGROUND),
+                NotificationManager.IMPORTANCE_MIN
+        );
+        channel.setShowBadge(false);
+        channel.setLightColor(ContextCompat.getColor(this, R.color.colorPrimary));
 
-            NotificationManagerCompat.from(this).createNotificationChannel(channel);
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForeground(
-                    GeometricWeather.NOTIFICATION_ID_RUNNING_IN_BACKGROUND,
-                    getForegroundNotification(this, true)
-            );
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            startForeground(
-                    GeometricWeather.NOTIFICATION_ID_RUNNING_IN_BACKGROUND,
-                    getForegroundNotification(this, false)
-            );
-            startService(new Intent(this, FakeForegroundService.class));
-        } else {
-            startForeground(
-                    GeometricWeather.NOTIFICATION_ID_RUNNING_IN_BACKGROUND,
-                    getForegroundNotification(this, true)
-            );
-            startService(new Intent(this, FakeForegroundService.class));
-        }
+        NotificationManagerCompat.from(this).createNotificationChannel(channel);
+        startForeground(
+                GeometricWeather.NOTIFICATION_ID_RUNNING_IN_BACKGROUND,
+                getForegroundNotification(this, true)
+        );
     }
 
     public static Notification getForegroundNotification(Context context, boolean setIcon) {

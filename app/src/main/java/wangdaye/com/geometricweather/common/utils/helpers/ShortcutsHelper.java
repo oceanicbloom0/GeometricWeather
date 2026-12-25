@@ -47,17 +47,13 @@ public class ShortcutsHelper {
             // refresh button.
             Icon icon;
             String title = c.getString(R.string.refresh);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                icon = Icon.createWithAdaptiveBitmap(
-                        drawableToBitmap(
-                                Objects.requireNonNull(
-                                        ContextCompat.getDrawable(c, R.drawable.shortcuts_refresh_foreground)
-                                )
-                        )
-                );
-            } else {
-                icon = Icon.createWithResource(c, R.drawable.shortcuts_refresh);
-            }
+            icon = Icon.createWithAdaptiveBitmap(
+                    drawableToBitmap(
+                            Objects.requireNonNull(
+                                    ContextCompat.getDrawable(c, R.drawable.shortcuts_refresh_foreground)
+                            )
+                    )
+            );
             shortcutList.add(
                     new ShortcutInfo.Builder(c, "refresh_data")
                             .setIcon(icon)
@@ -75,19 +71,11 @@ public class ShortcutsHelper {
             for (int i = 0; i < count; i ++) {
                 Weather weather = DatabaseHelper.getInstance(c).readWeather(list.get(i));
                 if (weather != null) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        icon = getAdaptiveIcon(
-                                provider,
-                                weather.getCurrent().getWeatherCode(),
-                                list.get(i).isDaylight()
-                        );
-                    } else {
-                        icon = getIcon(
-                                provider,
-                                weather.getCurrent().getWeatherCode(),
-                                list.get(i).isDaylight()
-                        );
-                    }
+                    icon = getAdaptiveIcon(
+                            provider,
+                            weather.getCurrent().getWeatherCode(),
+                            list.get(i).isDaylight()
+                    );
                 } else {
                     icon = getIcon(provider, WeatherCode.CLEAR, true);
                 }

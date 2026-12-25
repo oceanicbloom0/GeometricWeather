@@ -3,7 +3,6 @@ package wangdaye.com.geometricweather.common.ui.widgets.insets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material.AppBarDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
@@ -95,7 +94,7 @@ fun FitNavigationBarBottomAppBar(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     contentColor: Color = contentColorFor(containerColor),
-    tonalElevation: Dp = AppBarDefaults.BottomAppBarElevation,
+    tonalElevation: Dp = 4.dp,
     contentPadding: PaddingValues = BottomAppBarDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {

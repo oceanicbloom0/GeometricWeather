@@ -63,10 +63,10 @@ class MainActivityViewModel @Inject constructor(
 
         // init live data.
         val totalList = repository.initLocations(
-            context = getApplication(),
+            context = getApp(),
             formattedId = id ?: ""
         )
-        val validList = Location.excludeInvalidResidentLocation(getApplication(), totalList)
+        val validList = Location.excludeInvalidResidentLocation(getApp(), totalList)
 
         id = formattedId ?: validList[0].formattedId
         val current = validList.first { item -> item.formattedId == id }
@@ -90,7 +90,7 @@ class MainActivityViewModel @Inject constructor(
 
         // read weather caches.
         repository.getWeatherCacheForLocations(
-            context = getApplication(),
+            context = getApp(),
             oldList = totalList,
             ignoredFormattedId = id,
         ) { newList, _ ->
@@ -118,7 +118,7 @@ class MainActivityViewModel @Inject constructor(
     private fun updateInnerData(total: List<Location>) {
         // get valid locations and current index.
         val valid = Location.excludeInvalidResidentLocation(
-            getApplication(),
+            getApp(),
             total,
         )
 
@@ -205,7 +205,7 @@ class MainActivityViewModel @Inject constructor(
     }
 
     private fun currentLocationIsValid() = currentLocation.value?.location?.weather?.isValid(
-        SettingsManager.getInstance(getApplication()).updateInterval.intervalInHour
+        SettingsManager.getInstance(getApp()).updateInterval.intervalInHour
     ) ?: false
 
     // update.
@@ -222,13 +222,12 @@ class MainActivityViewModel @Inject constructor(
 
         // don't need to request any permission -> request data directly.
         if (
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.M
-            || currentLocation.value?.location?.isCurrentPosition == false
+            currentLocation.value?.location?.isCurrentPosition == false
             || !checkPermissions
         ) {
             updating = true
             repository.getWeather(
-                getApplication(),
+                getApp(),
                 currentLocation.value!!.location,
                 currentLocation.value!!.location.isCurrentPosition,
                 this
@@ -242,7 +241,7 @@ class MainActivityViewModel @Inject constructor(
             // already got all permissions -> request data directly.
             updating = true
             repository.getWeather(
-                getApplication(),
+                getApp(),
                 currentLocation.value!!.location,
                 true,
                 this
@@ -261,13 +260,13 @@ class MainActivityViewModel @Inject constructor(
 
     private fun getDeniedPermissionList(): List<String> {
         val permissionList = repository
-            .getLocatePermissionList(getApplication())
+            .getLocatePermissionList(getApp())
             .toMutableList()
 
         for (i in permissionList.indices.reversed()) {
             if (
                 ActivityCompat.checkSelfPermission(
-                    getApplication(),
+                    getApp(),
                     permissionList[i]
                 ) == PackageManager.PERMISSION_GRANTED
             ) {
@@ -394,7 +393,7 @@ class MainActivityViewModel @Inject constructor(
         total.add(index ?: total.size, location)
 
         updateInnerData(total)
-        repository.writeLocationList(context = getApplication(), locationList = total)
+        repository.writeLocationList(context = getApp(), locationList = total)
 
         return true
     }
@@ -410,7 +409,7 @@ class MainActivityViewModel @Inject constructor(
         updateInnerData(total)
 
         repository.writeLocationList(
-            context = getApplication(),
+            context = getApp(),
             locationList = totalLocationList.value?.locationList ?: emptyList()
         )
     }
@@ -418,7 +417,7 @@ class MainActivityViewModel @Inject constructor(
     fun updateLocation(location: Location) {
         updateInnerData(location)
         repository.writeLocationList(
-            context = getApplication(),
+            context = getApp(),
             locationList = totalLocationList.value?.locationList ?: emptyList(),
         )
     }
@@ -428,7 +427,7 @@ class MainActivityViewModel @Inject constructor(
         val location = total.removeAt(position)
 
         updateInnerData(total)
-        repository.deleteLocation(context = getApplication(), location = location)
+        repository.deleteLocation(context = getApp(), location = location)
 
         return location
     }

@@ -290,7 +290,6 @@
         <service
             android:name=".background.polling.services.permanent.observer.TimeObserverService"
             android:process=":polling" />
-        <service android:name=".background.polling.services.permanent.observer.FakeForegroundService" />
 
         <service
             android:name=".background.polling.services.permanent.update.ForegroundNormalUpdateService"

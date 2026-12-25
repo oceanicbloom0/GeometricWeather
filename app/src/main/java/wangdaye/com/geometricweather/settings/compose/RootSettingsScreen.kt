@@ -72,11 +72,7 @@ fun RootSettingsView(context: Context, navController: NavHostController) {
 
                     PollingManager.resetNormalBackgroundTask(context, false)
                     if (!it) {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            showBlockNotificationGroupDialog(context)
-                        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            showIgnoreBatteryOptimizationDialog(context)
-                        }
+                        showBlockNotificationGroupDialog(context)
                     }
                 },
             )

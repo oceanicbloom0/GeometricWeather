@@ -19,4 +19,9 @@ public class GeoViewModel extends AndroidViewModel {
         mNewInstance = false;
         return result;
     }
+
+    @NonNull
+    public Application getApp() {
+        return getApplication();
+    }
 }

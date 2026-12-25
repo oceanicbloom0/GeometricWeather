@@ -234,8 +234,7 @@ class MainActivity : GeoActivity(),
             )
         }
         viewModel.permissionsRequest.observe(this) {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M
-                || it == null
+            if (it == null
                 || it.permissionList.isEmpty()
                 || !it.consume()) {
                 return@observe

@@ -5,11 +5,10 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Checkbox
-import androidx.compose.material.CheckboxDefaults
-import androidx.compose.material.ContentAlpha
-import androidx.compose.material.Text
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -105,11 +104,14 @@ fun CheckboxPreferenceView(
                         alpha = 0.6f
                     ),
                     checkmarkColor = MaterialTheme.colorScheme.surface,
-                    disabledColor = MaterialTheme.colorScheme.onSurface.copy(
-                        alpha = ContentAlpha.disabled
+                    disabledCheckedColor = MaterialTheme.colorScheme.onSurface.copy(
+                        alpha = 0.38f
+                    ),
+                    disabledUncheckedColor = MaterialTheme.colorScheme.onSurface.copy(
+                        alpha = 0.38f
                     ),
                     disabledIndeterminateColor = MaterialTheme.colorScheme.primary.copy(
-                        alpha = ContentAlpha.disabled
+                        alpha = 0.38f
                     )
                 )
             )
