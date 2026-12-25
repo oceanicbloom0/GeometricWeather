@@ -25,6 +25,11 @@ android {
         compose true
     }
     buildTypes {
+        perf {
+            initWith debug
+            debuggable false
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled true
             shrinkResources true
