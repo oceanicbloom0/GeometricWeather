@@ -68,8 +68,29 @@ class MaterialPainterView(
             return
         }
 
-        sensorManager?.unregisterListener(mGravityListener, gravitySensor)
-        orientationListener.disable()
+        stopSensor()
+    }
+
+    private var sensorRegistered = false
+
+    private fun stopSensor() {
+        if (sensorRegistered) {
+            sensorManager?.unregisterListener(mGravityListener, gravitySensor)
+            orientationListener.disable()
+            sensorRegistered = false
+        }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (drawable && !sensorRegistered) {
+            resetDrawer()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        stopSensor()
     }
 
     private var mDeviceOrientation: DeviceOrientation? = null
@@ -123,6 +144,9 @@ class MaterialPainterView(
                         } else {
                             rotation2D += 180f
                         }
+                    }
+                    else -> {
+                        // do nothing.
                     }
                 }
                 if (60 < abs(rotation3D) && abs(rotation3D) < 120) {
@@ -284,6 +308,7 @@ class MaterialPainterView(
         if (orientationListener.canDetectOrientation()) {
             orientationListener.enable()
         }
+        sensorRegistered = true
 
         setWeatherImplementor()
         setIntervalComputer()

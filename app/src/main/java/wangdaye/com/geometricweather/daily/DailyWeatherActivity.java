@@ -89,7 +89,12 @@ public class DailyWeatherActivity extends GeoActivity {
                 location = DatabaseHelper.getInstance(this).readLocation(formattedId);
             }
             if (location == null) {
-                location = DatabaseHelper.getInstance(this).readLocationList().get(0);
+                List<Location> locationList = DatabaseHelper.getInstance(this).readLocationList();
+                if (locationList.isEmpty()) {
+                    emitter.send(null, true);
+                    return;
+                }
+                location = locationList.get(0);
             }
 
             emitter.send(
@@ -103,10 +108,14 @@ public class DailyWeatherActivity extends GeoActivity {
             }
 
             Weather weather = location.getWeather();
-            if (weather == null) {
+            if (weather == null
+                    || weather.getDailyForecast() == null
+                    || weather.getDailyForecast().isEmpty()) {
                 finish();
                 return;
             }
+
+            mPosition = Math.max(0, Math.min(mPosition, weather.getDailyForecast().size() - 1));
 
             selectPage(
                     weather.getDailyForecast().get(mPosition),

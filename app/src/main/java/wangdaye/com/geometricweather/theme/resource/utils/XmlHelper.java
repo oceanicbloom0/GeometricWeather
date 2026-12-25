@@ -46,7 +46,7 @@ public class XmlHelper {
                 config.hasWeatherAnimators = parser.getAttributeBooleanValue(
                         null,
                         Constants.CONFIG_HAS_WEATHER_ANIMATORS,
-                        config.hasWeatherIcons
+                        config.hasWeatherAnimators
                 );
 
                 config.hasMinimalIcons = parser.getAttributeBooleanValue(

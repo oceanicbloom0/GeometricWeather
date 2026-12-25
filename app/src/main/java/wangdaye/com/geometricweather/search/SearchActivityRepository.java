@@ -71,7 +71,7 @@ public class SearchActivityRepository {
         }
 
         String lastDefaultSource = mConfig.getString(KEY_LAST_DEFAULT_SOURCE, "");
-        mLastDefaultSourceCache = WeatherSource.getInstance(lastDefaultSource);
+        mLastDefaultSourceCache = defaultSource;
 
         String value;
         if (!defaultSource.getId().equals(lastDefaultSource)) {
@@ -91,11 +91,13 @@ public class SearchActivityRepository {
         }
 
         if (TextUtils.isEmpty(value)) {
-            return Arrays.asList(totals);
+            mValidSourceCache = Arrays.asList(totals);
+            return mValidSourceCache;
         }
 
         if (value.equals(DEFAULT_DISABLED_SOURCES_VALUE)) {
-            return Collections.singletonList(defaultSource);
+            mValidSourceCache = Collections.singletonList(defaultSource);
+            return mValidSourceCache;
         }
 
         String[] ids = value.split(",");

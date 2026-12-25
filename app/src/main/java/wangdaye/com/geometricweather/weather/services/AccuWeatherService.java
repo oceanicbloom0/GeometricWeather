@@ -180,7 +180,7 @@ public class AccuWeatherService extends WeatherService {
     public void requestLocation(Context context, String query,
                                 @NonNull RequestLocationCallback callback) {
         String languageCode = SettingsManager.getInstance(context).getLanguage().getCode();
-        String zipCode = query.matches("[a-zA-Z0-9]") ? query : null;
+        String zipCode = query.matches("[a-zA-Z0-9]*") ? query : null;
 
         mApi.getWeatherLocation("Always", SettingsManager.getInstance(context).getProviderAccuWeatherKey(), query, languageCode)
                 .compose(SchedulerTransformer.create())

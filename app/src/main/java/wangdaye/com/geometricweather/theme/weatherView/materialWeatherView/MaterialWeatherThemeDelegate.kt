@@ -117,7 +117,7 @@ class MaterialWeatherThemeDelegate: WeatherThemeDelegate {
             context,
             window,
             statusShader,
-            lightNavigation,
+            lightStatus,
             navigationShader,
             lightNavigation
         )

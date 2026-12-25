@@ -139,7 +139,7 @@ public class OwmWeatherService extends WeatherService {
 
     public void requestLocation(Context context, String query,
                                 @NonNull RequestLocationCallback callback) {
-        String zipCode = query.matches("[a-zA-Z0-9]") ? query : null;
+        String zipCode = query.matches("[a-zA-Z0-9]*") ? query : null;
 
         mApi.getWeatherLocation(SettingsManager.getInstance(context).getProviderOwmKey(), query)
                 .compose(SchedulerTransformer.create())

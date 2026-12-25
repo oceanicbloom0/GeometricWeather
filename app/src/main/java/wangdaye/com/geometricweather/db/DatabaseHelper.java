@@ -45,7 +45,9 @@ public class DatabaseHelper {
     public static DatabaseHelper getInstance(Context c) {
         if (sInstance == null) {
             synchronized (DatabaseHelper.class) {
-                sInstance = new DatabaseHelper(c);
+                if (sInstance == null) {
+                    sInstance = new DatabaseHelper(c);
+                }
             }
         }
         return sInstance;

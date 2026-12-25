@@ -31,6 +31,7 @@ enum class UpdateInterval(
         ) = when (value) {
             "0:30" -> INTERVAL_0_30
             "1:00" -> INTERVAL_1_00
+            "1:30" -> INTERVAL_1_30
             "2:00" -> INTERVAL_2_00
             "2:30" -> INTERVAL_2_30
             "3:00" -> INTERVAL_3_00

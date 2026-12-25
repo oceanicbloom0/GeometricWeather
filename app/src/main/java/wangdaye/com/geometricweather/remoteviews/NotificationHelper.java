@@ -287,7 +287,7 @@ public class NotificationHelper {
     private static boolean isSameDay(long time1, long time2) {
         long day1 = time1 / 1000 / 60 / 60 / 24;
         long day2 = time2 / 1000 / 60 / 60 / 24;
-        return day1 != day2;
+        return day1 == day2;
     }
 
     @ColorInt
