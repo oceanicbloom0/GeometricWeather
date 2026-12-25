@@ -45,7 +45,7 @@ public interface AccuWeatherApi {
                                                    @Query("language") String language,
                                                    @Query("details") boolean details);
 
-    @GET("forecasts/v1/daily/15day/{city_key}.json")
+    @GET("forecasts/v1/daily/5day/{city_key}.json")
     Observable<AccuDailyResult> getDaily(@Path("city_key") String city_key,
                                          @Query("apikey") String apikey,
                                          @Query("language") String language,
