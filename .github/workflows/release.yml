@@ -1,0 +1,163 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v3.102). Empty = v + versionName from app/build.gradle"
+        required: false
+        type: string
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        default: false
+        type: boolean
+      draft:
+        description: "Save as draft release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}-${{ inputs.tag || '' }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, sign and publish APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG_NAME="$INPUT_TAG"
+          if [ "$EVENT_NAME" = "push" ]; then
+            TAG_NAME="$REF_NAME"
+          fi
+          if [ -z "$TAG_NAME" ]; then
+            VER=$(sed -n 's/.*versionName[[:space:]]*"\([^"]*\)".*/\1/p' app/build.gradle | head -n1)
+            if [ -z "$VER" ]; then
+              echo "::error::Cannot parse versionName from app/build.gradle"
+              exit 1
+            fi
+            TAG_NAME="v${VER}"
+          fi
+          if [[ ! "$TAG_NAME" =~ ^v[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::Tag must start with 'v' and contain only [A-Za-z0-9._-]: $TAG_NAME"
+            exit 1
+          fi
+          echo "tag=$TAG_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Write CI repository init script
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/ci-repos.gradle" <<'EOF'
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven { url 'https://maven.aliyun.com/repository/public' }
+                      maven { url 'https://maven.aliyun.com/repository/google' }
+                  }
+              }
+              repositories {
+                  maven { url 'https://maven.aliyun.com/repository/public' }
+                  maven { url 'https://maven.aliyun.com/repository/google' }
+              }
+          }
+          EOF
+
+      - name: Build release APK
+        shell: bash
+        run: |
+          chmod +x ./gradlew
+          ./gradlew -I "$RUNNER_TEMP/ci-repos.gradle" :app:assembleFdroidRelease --no-daemon --stacktrace
+
+      - name: Sign release APK
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ] || [ -z "${KEYSTORE_PASSWORD:-}" ] || [ -z "${KEY_ALIAS:-}" ]; then
+            echo "::error::Missing signing secrets. Configure KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS (and optional KEY_PASSWORD) in repository Actions secrets."
+            exit 1
+          fi
+
+          KEY_PASSWORD_EFFECTIVE="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+          export KEY_PASSWORD_EFFECTIVE
+
+          KS_FILE="$RUNNER_TEMP/release-keystore.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS_FILE"
+
+          mkdir -p release-out
+          SRC_APK=$(find app/build/outputs/apk/fdroid/release -maxdepth 1 -name '*.apk' | head -n1)
+          if [ -z "$SRC_APK" ]; then
+            echo "::error::Release APK not found under app/build/outputs/apk/fdroid/release"
+            exit 1
+          fi
+
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$SRC_APK" release-out/aligned.apk
+
+          OUT_APK="release-out/GeometricWeather-${TAG_NAME}.apk"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KS_FILE" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEY_PASSWORD_EFFECTIVE \
+            --out "$OUT_APK" \
+            release-out/aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --print-certs "$OUT_APK"
+          rm -f release-out/aligned.apk "$KS_FILE"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: GeometricWeather-${{ steps.meta.outputs.tag }}
+          path: release-out/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: GeometricWeather ${{ steps.meta.outputs.tag }}
+          draft: ${{ inputs.draft || false }}
+          prerelease: ${{ inputs.prerelease || false }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-out/*.apk
+          body: |
+            普通直装 APK（fdroid 构建，不含 Bugly / 高德等专有 SDK）。
+
+            > 若手机上已安装其他密钥签名的同包名版本，会因签名不一致无法覆盖安装，需先卸载旧版（会清除应用数据）再安装。
