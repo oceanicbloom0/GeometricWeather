@@ -1,5 +1,8 @@
 # GeometricWeather
 
+> Updated the UI to follow the latest Material Design guidelines.  
+> Fixed various issues.
+
 ![Geometric Weather](/work/preview-header-android.png?raw=true)
 
 ### Download app
